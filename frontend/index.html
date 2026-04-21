@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online C++ Compiler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+      <header class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl shadow-slate-950/20 backdrop-blur-xl">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.3em] text-cyan-400">HackerRank Lite</p>
+            <h1 class="mt-2 text-3xl font-semibold text-white">Online C++ Compiler</h1>
+            <p class="mt-2 max-w-2xl text-slate-400">Write code, add input, and run C++ programs instantly with a clean dark UI.</p>
+          </div>
+          <div class="grid gap-3 sm:auto-cols-fr sm:grid-flow-col">
+            <button id="runButton" class="rounded-2xl bg-cyan-500 px-4 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400">▶ Run Code</button>
+            <button id="clearButton" class="rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-slate-200 transition hover:border-slate-500 hover:text-white">🧹 Clear</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid gap-6 lg:grid-cols-[1.5fr_0.9fr]">
+        <section class="space-y-4">
+          <div class="rounded-3xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl shadow-slate-950/20">
+            <div class="flex items-center justify-between pb-3">
+              <div>
+                <h2 class="text-lg font-semibold text-white">C++ Code</h2>
+                <p class="text-sm text-slate-500">Paste your code here and compile it instantly.</p>
+              </div>
+              <span class="rounded-full bg-slate-800 px-3 py-1 text-xs uppercase tracking-[0.2em] text-slate-400">g++</span>
+            </div>
+            <textarea id="codeEditor" class="h-[430px] w-full resize-none rounded-3xl border border-slate-800 bg-slate-950/95 p-4 text-sm leading-6 text-slate-100 outline-none ring-1 ring-slate-800 transition focus:ring-cyan-500" spellcheck="false" placeholder="Enter your C++ code here..."></textarea>
+          </div>
+
+          <div class="rounded-3xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl shadow-slate-950/20">
+            <div class="flex items-center justify-between pb-3">
+              <div>
+                <h2 class="text-lg font-semibold text-white">Custom Input</h2>
+                <p class="text-sm text-slate-500">Provide stdin for your program.</p>
+              </div>
+            </div>
+            <textarea id="inputArea" rows="6" class="w-full resize-none rounded-3xl border border-slate-800 bg-slate-950/95 p-4 text-sm leading-6 text-slate-100 outline-none ring-1 ring-slate-800 transition focus:ring-cyan-500" spellcheck="false" placeholder="Enter input for your program, if needed."></textarea>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <div class="rounded-3xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl shadow-slate-950/20">
+            <div class="flex items-center justify-between pb-3">
+              <div>
+                <h2 class="text-lg font-semibold text-white">Output</h2>
+                <p class="text-sm text-slate-500">Program output and errors appear here.</p>
+              </div>
+              <span id="statusBadge" class="rounded-full bg-slate-800 px-3 py-1 text-xs uppercase tracking-[0.2em] text-slate-400">Ready</span>
+            </div>
+            <div id="outputBox" class="min-h-[290px] overflow-auto rounded-3xl border border-slate-800 bg-slate-950/95 p-4 text-sm leading-6 text-slate-100 shadow-inner shadow-slate-950/10">
+              <p class="text-slate-500">Run your code to see output and error messages.</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-sm text-slate-400">
+              <span id="timeLabel">Execution time: --</span>
+              <span>Powered by Node.js + g++</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      document.getElementById('codeEditor').value = '';
+    </script>
+  </body>
+</html>

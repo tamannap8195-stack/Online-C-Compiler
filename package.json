@@ -1,0 +1,12 @@
+{
+  "name": "online-cpp-compiler",
+  "version": "1.0.0",
+  "description": "Mini online C++ compiler prototype with Node.js backend and Tailwind frontend.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.4"
+  }
+}
